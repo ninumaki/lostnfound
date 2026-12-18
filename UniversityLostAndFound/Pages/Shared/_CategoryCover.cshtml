@@ -1,0 +1,45 @@
+@model string
+@{
+    var catKey = string.IsNullOrWhiteSpace(Model) ? "Cat_Other" : Model;
+    var themeClass = $"cat-theme-{catKey}";
+}
+<div class="cat-cover @themeClass">
+    <div class="cat-cover-icon">
+        @switch (catKey)
+        {
+            case "Cat_Tech":
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2.5" />
+                    <path d="M12 18h.01" />
+                </svg>
+                break;
+            case "Cat_Docs":
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                    <circle cx="8.5" cy="11" r="2" />
+                    <path d="M5.5 16.5c.7-1.6 2-2.2 3-2.2s2.3.6 3 2.2" />
+                    <path d="M14 9h5M14 13h4" />
+                </svg>
+                break;
+            case "Cat_Keys":
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="7.5" cy="15.5" r="4.5" />
+                    <path d="m11 12 8.5-8.5M16 7l2.5 2.5M19 4l2 2" />
+                </svg>
+                break;
+            case "Cat_Clothes":
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 7h12l1.5 13H4.5L6 7Z" />
+                    <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+                </svg>
+                break;
+            default:
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m21 8-9-5-9 5v8l9 5 9-5V8Z" />
+                    <path d="m3 8 9 5 9-5M12 13v9" />
+                </svg>
+                break;
+        }
+    </div>
+    <span class="cat-cover-label">@L[catKey]</span>
+</div>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Бюро находок университета</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Nav_ReportItem" xml:space="preserve"><value>Подать объявление</value></data>
+  <data name="Footer_Text" xml:space="preserve"><value>Университетское бюро находок</value></data>
+
+  <data name="Type_All" xml:space="preserve"><value>Все</value></data>
+  <data name="Type_Lost" xml:space="preserve"><value>Потеряно</value></data>
+  <data name="Type_Found" xml:space="preserve"><value>Найдено</value></data>
+
+  <data name="Status_Active" xml:space="preserve"><value>Активно</value></data>
+  <data name="Status_HandedOver" xml:space="preserve"><value>Передано владельцу</value></data>
+  <data name="Status_Archived" xml:space="preserve"><value>В архиве</value></data>
+
+  <data name="Cat_All" xml:space="preserve"><value>Все категории</value></data>
+  <data name="Cat_Tech" xml:space="preserve"><value>Техника и гаджеты</value></data>
+  <data name="Cat_Docs" xml:space="preserve"><value>Документы и карты</value></data>
+  <data name="Cat_Keys" xml:space="preserve"><value>Ключи</value></data>
+  <data name="Cat_Clothes" xml:space="preserve"><value>Одежда и аксессуары</value></data>
+  <data name="Cat_Other" xml:space="preserve"><value>Другое</value></data>
+
+  <data name="Loc_All" xml:space="preserve"><value>Все локации</value></data>
+  <data name="Loc_Building1" xml:space="preserve"><value>Корпус №1</value></data>
+  <data name="Loc_Building2" xml:space="preserve"><value>Корпус №2</value></data>
+  <data name="Loc_Dorm" xml:space="preserve"><value>Общежитие</value></data>
+  <data name="Loc_Canteen" xml:space="preserve"><value>Столовая</value></data>
+  <data name="Loc_Library" xml:space="preserve"><value>Библиотека</value></data>
+
+  <data name="Hero_Title" xml:space="preserve"><value>Университетское бюро находок</value></data>
+  <data name="Hero_Subtitle" xml:space="preserve"><value>Быстро сообщайте о потерянных вещах или помогите вернуть найденное другим студентам.</value></data>
+  <data name="Stat_ActiveItems" xml:space="preserve"><value>Активных объявлений</value></data>
+  <data name="Stat_ReturnedArchived" xml:space="preserve"><value>Возвращено и в архиве</value></data>
+  <data name="Stat_LostCount" xml:space="preserve"><value>Потеряно</value></data>
+  <data name="Stat_FoundCount" xml:space="preserve"><value>Найдено</value></data>
+
+  <data name="Filter_Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Filter_Category" xml:space="preserve"><value>Категория</value></data>
+  <data name="Filter_Location" xml:space="preserve"><value>Локация</value></data>
+  <data name="Filter_Search" xml:space="preserve"><value>Поиск</value></data>
+  <data name="Filter_SearchPlaceholder" xml:space="preserve"><value>Поиск по названию или описанию...</value></data>
+  <data name="Btn_Filter" xml:space="preserve"><value>Найти</value></data>
+  <data name="Btn_Reset" xml:space="preserve"><value>Сбросить</value></data>
+
+  <data name="Tab_ActiveItems" xml:space="preserve"><value>Активные объявления</value></data>
+  <data name="Tab_RecentlyHandedOver" xml:space="preserve"><value>Недавно переданные (24 ч. буфер)</value></data>
+  <data name="GracePeriod_Desc" xml:space="preserve"><value>Эти вещи отмечены как переданные и будут автоматически перенесены в архив через 24 часа после передачи. Если отметка сделана по ошибке, вы можете отменить передачу на странице объявления.</value></data>
+  <data name="GracePeriod_HoursLeft" xml:space="preserve"><value>Осталось {0} ч. до архивации</value></data>
+  <data name="GracePeriod_LessThanHour" xml:space="preserve"><value>Менее 1 ч. до архивации</value></data>
+
+  <data name="Card_ViewDetails" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="Card_NoPhoto" xml:space="preserve"><value>Нет фото</value></data>
+  <data name="Empty_Active" xml:space="preserve"><value>По заданным фильтрам активных объявлений не найдено.</value></data>
+  <data name="Empty_HandedOver" xml:space="preserve"><value>Сейчас нет вещей в 24-часовом буфере передачи.</value></data>
+
+  <data name="Create_Title" xml:space="preserve"><value>Подать объявление</value></data>
+  <data name="Create_Subtitle" xml:space="preserve"><value>Заполните данные ниже — система умного поиска автоматически проверит возможные совпадения.</value></data>
+  <data name="Label_Type" xml:space="preserve"><value>Тип объявления</value></data>
+  <data name="Label_Title" xml:space="preserve"><value>Название</value></data>
+  <data name="Placeholder_Title" xml:space="preserve"><value>Например, Белый кейс AirPods Pro</value></data>
+  <data name="Label_Category" xml:space="preserve"><value>Категория</value></data>
+  <data name="Label_Location" xml:space="preserve"><value>Место на кампусе</value></data>
+  <data name="Label_Description" xml:space="preserve"><value>Описание (необязательно)</value></data>
+  <data name="Placeholder_Description" xml:space="preserve"><value>Отличительные черты, цвет, примерное время...</value></data>
+  <data name="Label_SecretQuestion" xml:space="preserve"><value>Контрольный вопрос для проверки (необязательно)</value></data>
+  <data name="Placeholder_SecretQuestion" xml:space="preserve"><value>Например, Какие обои стоят на экране блокировки?</value></data>
+  <data name="Help_SecretQuestion" xml:space="preserve"><value>Поможет убедиться, что перед вами настоящий владелец вещи.</value></data>
+  <data name="Label_ContactInfo" xml:space="preserve"><value>Контакт (Telegram или телефон)</value></data>
+  <data name="Placeholder_ContactInfo" xml:space="preserve"><value>Например, @username или +7 701 123 45 67</value></data>
+  <data name="Label_Photo" xml:space="preserve"><value>Фотография (.jpg, .png, .webp — до 5 МБ)</value></data>
+  <data name="Btn_Submit" xml:space="preserve"><value>Опубликовать</value></data>
+  <data name="Btn_Cancel" xml:space="preserve"><value>Отмена</value></data>
+
+  <data name="Err_Required" xml:space="preserve"><value>Это поле обязательно для заполнения.</value></data>
+  <data name="Err_InvalidCategory" xml:space="preserve"><value>Пожалуйста, выберите корректную категорию.</value></data>
+  <data name="Err_InvalidLocation" xml:space="preserve"><value>Пожалуйста, выберите корректную локацию.</value></data>
+  <data name="Err_InvalidImageType" xml:space="preserve"><value>Разрешены только изображения форматов .jpg, .png и .webp.</value></data>
+  <data name="Err_ImageTooLarge" xml:space="preserve"><value>Размер изображения не должен превышать 5 МБ.</value></data>
+
+  <data name="Details_Title" xml:space="preserve"><value>Информация об объявлении</value></data>
+  <data name="Details_Back" xml:space="preserve"><value>Назад к списку</value></data>
+  <data name="Details_PostedAt" xml:space="preserve"><value>Опубликовано</value></data>
+  <data name="Details_HandedOverAt" xml:space="preserve"><value>Передано</value></data>
+  <data name="Details_Contact" xml:space="preserve"><value>Контакты</value></data>
+  <data name="Details_SecretQuestion" xml:space="preserve"><value>Контрольный вопрос</value></data>
+  <data name="Details_NoDescription" xml:space="preserve"><value>Дополнительное описание не указано.</value></data>
+  <data name="Details_MarkHandedOver" xml:space="preserve"><value>Отметить как переданное</value></data>
+  <data name="Details_MarkHandedOverConfirm" xml:space="preserve"><value>Подтвердить, что вещь передана владельцу? Объявление останется видимым 24 часа, после чего автоматически уйдёт в архив.</value></data>
+  <data name="Details_UndoHandover" xml:space="preserve"><value>Отменить передачу</value></data>
+  <data name="Details_HandedOverNotice" xml:space="preserve"><value>Это объявление находится в 24-часовом буфере передачи и будет автоматически перенесено в архив.</value></data>
+  <data name="Details_ArchivedNotice" xml:space="preserve"><value>Это объявление перенесено в архив.</value></data>
+  <data name="Details_CreatedSuccess" xml:space="preserve"><value>Ваше объявление успешно опубликовано!</value></data>
+  <data name="Details_StatusUpdated" xml:space="preserve"><value>Статус объявления обновлён.</value></data>
+
+  <data name="Match_BannerTitle" xml:space="preserve"><value>Найдены возможные совпадения!</value></data>
+  <data name="Match_BannerSubtitle" xml:space="preserve"><value>Мы нашли активные объявления противоположного типа в той же категории за последние 14 дней, которые могут вам подойти:</value></data>
+
+  <data name="Loc_MainBuilding" xml:space="preserve"><value>Главное здание</value></data>
+  <data name="Loc_Building3" xml:space="preserve"><value>Корпус №3</value></data>
+  <data name="Loc_Building4" xml:space="preserve"><value>Корпус №4</value></data>
+  <data name="Loc_Building5" xml:space="preserve"><value>Корпус №5</value></data>
+  <data name="Loc_Building6" xml:space="preserve"><value>Корпус №6</value></data>
+  <data name="Loc_Building7" xml:space="preserve"><value>Корпус №7</value></data>
+  <data name="Loc_Building8" xml:space="preserve"><value>Корпус №8</value></data>
+  <data name="Loc_Building9" xml:space="preserve"><value>Корпус №9</value></data>
+  <data name="Loc_StudentPalace" xml:space="preserve"><value>Дворец студентов</value></data>
+  <data name="Loc_Seikhun" xml:space="preserve"><value>СЕЙХУН</value></data>
+  <data name="Loc_Dorm3" xml:space="preserve"><value>Общежитие №3</value></data>
+  <data name="Loc_Dorm5" xml:space="preserve"><value>Общежитие №5</value></data>
+  <data name="Loc_Dorm8" xml:space="preserve"><value>Общежитие в 8 корпусе</value></data>
+  <data name="Auth_LoginRequiredForCreate" xml:space="preserve"><value>Чтобы подать объявление, сначала войдите или зарегистрируйтесь.</value></data>
+  <data name="Details_Author" xml:space="preserve"><value>Автор</value></data>
+
+  <data name="Auth_SignIn" xml:space="preserve"><value>Войти</value></data>
+  <data name="Auth_SignOut" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Auth_Profile" xml:space="preserve"><value>Мой профиль</value></data>
+  <data name="Auth_Title" xml:space="preserve"><value>Авторизация студента</value></data>
+  <data name="Auth_Subtitle" xml:space="preserve"><value>Войдите или зарегистрируйтесь по одноразовому коду на email или номер телефона (локальный тест-режим).</value></data>
+  <data name="Auth_TabLogin" xml:space="preserve"><value>Вход по коду</value></data>
+  <data name="Auth_TabRegister" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Auth_FullName" xml:space="preserve"><value>ФИО</value></data>
+  <data name="Auth_PlaceholderFullName" xml:space="preserve"><value>Например, Сериков Нурдаулет</value></data>
+  <data name="Auth_Contact" xml:space="preserve"><value>Email или номер телефона</value></data>
+  <data name="Auth_PlaceholderContact" xml:space="preserve"><value>student@uni.edu.kz или +7 701 123 45 67</value></data>
+  <data name="Auth_Building" xml:space="preserve"><value>В каком корпусе учитесь</value></data>
+  <data name="Auth_StudyGroup" xml:space="preserve"><value>Учебная группа</value></data>
+  <data name="Auth_PlaceholderGroup" xml:space="preserve"><value>Например, IT-23-1</value></data>
+  <data name="Auth_SendCode" xml:space="preserve"><value>Получить код</value></data>
+  <data name="Auth_VerifyAndSignIn" xml:space="preserve"><value>Подтвердить код и войти</value></data>
+  <data name="Auth_CodeLabel" xml:space="preserve"><value>6-значный код подтверждения</value></data>
+  <data name="Auth_CodePlaceholder" xml:space="preserve"><value>Введите 6-значный код</value></data>
+  <data name="Auth_ChangeContact" xml:space="preserve"><value>Изменить email / номер</value></data>
+  <data name="Auth_ResendCode" xml:space="preserve"><value>Отправить новый код</value></data>
+  <data name="Auth_LocalTestBadge" xml:space="preserve"><value>Локальный тест-режим — код показан здесь</value></data>
+  <data name="Auth_LocalTestCodeDesc" xml:space="preserve"><value>В локальном тест-режиме вместо реальной отправки SMS/Email ваш одноразовый код для {0}:</value></data>
+  <data name="Auth_UseCodeBtn" xml:space="preserve"><value>Подставить код</value></data>
+  <data name="Auth_DemoHint" xml:space="preserve"><value>Тестовый аккаунт для быстрой проверки:</value></data>
+  <data name="Auth_CompleteProfileTitle" xml:space="preserve"><value>Завершите регистрацию</value></data>
+  <data name="Auth_CompleteProfileDesc" xml:space="preserve"><value>Этот контакт ещё не зарегистрирован. Укажите данные студента и введите код подтверждения, чтобы создать аккаунт.</value></data>
+  <data name="Auth_ErrInvalidContact" xml:space="preserve"><value>Введите корректный email или номер телефона.</value></data>
+  <data name="Auth_ErrInvalidCode" xml:space="preserve"><value>Неверный или истёкший код подтверждения.</value></data>
+  <data name="Auth_ErrProfileRequired" xml:space="preserve"><value>Пожалуйста, заполните ФИО, корпус и учебную группу.</value></data>
+  <data name="Auth_ErrAlreadyRegistered" xml:space="preserve"><value>Этот email или номер уже зарегистрирован. Войдите по коду.</value></data>
+  <data name="Auth_ProfileUpdated" xml:space="preserve"><value>Профиль успешно обновлён!</value></data>
+  <data name="Auth_SaveProfile" xml:space="preserve"><value>Сохранить изменения</value></data>
+  <data name="Auth_MyReports" xml:space="preserve"><value>Мои объявления</value></data>
+  <data name="Auth_NoReportsYet" xml:space="preserve"><value>Вы ещё не публиковали объявления.</value></data>
+  <data name="Auth_Institute" xml:space="preserve"><value>Институт</value></data>
+  <data name="Auth_InstituteOptional" xml:space="preserve"><value>Институт (необязательно)</value></data>
+  <data name="Auth_PlaceholderInstitute" xml:space="preserve"><value>Например, Институт инженерии и технологий</value></data>
+  <data name="Auth_NotSpecified" xml:space="preserve"><value>Не указано</value></data>
+  <data name="Auth_EditProfile" xml:space="preserve"><value>Редактировать профиль</value></data>
+  <data name="Details_OwnerOnlyNotice" xml:space="preserve"><value>Изменять статус объявления может только его автор.</value></data>
+  <data name="Auth_PhoneNumber" xml:space="preserve"><value>Номер телефона</value></data>
+  <data name="Auth_PhoneNumberOptional" xml:space="preserve"><value>Номер телефона (для объявлений)</value></data>
+  <data name="Auth_PlaceholderPhone" xml:space="preserve"><value>Например, +7 701 123 45 67</value></data>
+</root>

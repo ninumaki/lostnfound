@@ -1,0 +1,283 @@
+@page "{id:int}"
+@model DetailsModel
+@{
+    ViewData["Title"] = Model.Item.Title;
+    var item = Model.Item;
+    var remainingHours = IndexModel.GetRemainingHours(item);
+    var pctLeft = Math.Clamp((int)Math.Round(remainingHours / 24.0 * 100.0), 4, 100);
+    var hoursText = remainingHours < 1
+        ? L["GracePeriod_LessThanHour"].Value
+        : string.Format(L["GracePeriod_HoursLeft"].Value, (int)Math.Ceiling(remainingHours));
+}
+
+<div class="mb-3">
+    <a asp-page="/Index" class="d-inline-flex align-items-center gap-1 text-decoration-none text-secondary small fw-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span>@L["Details_Back"]</span>
+    </a>
+</div>
+
+@if (Model.CreatedSuccess)
+{
+    <div class="alert alert-success border-0 rounded-4 shadow-sm mb-4 d-flex align-items-center gap-2" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <path d="m9 11 3 3L22 4" />
+        </svg>
+        <span class="fw-semibold">@L["Details_CreatedSuccess"]</span>
+    </div>
+}
+
+@if (Model.StatusUpdated)
+{
+    <div class="alert alert-info border-0 rounded-4 shadow-sm mb-4 fw-medium" role="alert">
+        @L["Details_StatusUpdated"]
+    </div>
+}
+
+<!-- Smart Match Highlighted Alert Banner -->
+@if (Model.MatchedItems.Count > 0)
+{
+    <section class="smart-match-banner mb-4" role="region" aria-label="@L["Match_BannerTitle"]">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="width: 34px; height: 34px; background: linear-gradient(135deg, var(--brand-start), var(--brand-end));">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                </svg>
+            </span>
+            <h2 class="h5 fw-bold mb-0" style="color: var(--brand-start);">@L["Match_BannerTitle"]</h2>
+        </div>
+        <p class="small text-secondary mb-3">@L["Match_BannerSubtitle"]</p>
+
+        <div class="row g-3">
+            @foreach (var match in Model.MatchedItems)
+            {
+                <div class="col-md-4">
+                    <a asp-page="/Details" asp-route-id="@match.Id" class="match-mini-card d-flex flex-column h-100 text-decoration-none text-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="status-pill @(match.Type == ItemType.Lost ? "pill-lost" : "pill-found")" style="padding: 0.2rem 0.65rem;">
+                                @(match.Type == ItemType.Lost ? L["Type_Lost"] : L["Type_Found"])
+                            </span>
+                            <span class="small text-muted">@match.CreatedAt.ToLocalTime().ToString("dd.MM")</span>
+                        </div>
+                        <div class="fw-bold mb-2 lh-sm">@match.Title</div>
+                        <div class="small text-secondary mt-auto d-flex justify-content-between align-items-center">
+                            <span>@L[match.LocationKey]</span>
+                            <span class="fw-bold" style="color: var(--brand-start);">@L["Card_ViewDetails"] &rarr;</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- Main 2-Column Content -->
+<div class="row g-4">
+    <!-- Left Column: Media + Description + Verification Question -->
+    <div class="col-lg-8">
+        <article class="uni-card p-3 p-md-4">
+            @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+            {
+                <div class="detail-hero-media mb-4">
+                    <img src="@item.ImagePath" alt="@item.Title" />
+                </div>
+            }
+            else
+            {
+                <div class="detail-cover-large mb-4">
+                    <partial name="_CategoryCover" model="item.CategoryKey" />
+                </div>
+            }
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="status-pill @(item.Type == ItemType.Lost ? "pill-lost" : "pill-found")">
+                    <span class="@(item.Type == ItemType.Lost ? "dot-lost" : "dot-found")"></span>
+                    @(item.Type == ItemType.Lost ? L["Type_Lost"] : L["Type_Found"])
+                </span>
+
+                @if (item.Status == ItemStatus.Active)
+                {
+                    <span class="status-pill pill-active">@L["Status_Active"]</span>
+                }
+                else if (item.Status == ItemStatus.HandedOver)
+                {
+                    <span class="status-pill pill-grace">&#10003; @L["Status_HandedOver"]</span>
+                }
+                else
+                {
+                    <span class="status-pill pill-archived">@L["Status_Archived"]</span>
+                }
+
+                <span class="meta-chip">@L[item.CategoryKey]</span>
+                <span class="meta-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    @L[item.LocationKey]
+                </span>
+            </div>
+
+            <h1 class="h2 fw-bold mb-3" style="letter-spacing: -0.02em;">@item.Title</h1>
+
+            @if (!string.IsNullOrWhiteSpace(item.Description))
+            {
+                <p class="text-secondary mb-4" style="white-space: pre-line; line-height: 1.65;">@item.Description</p>
+            }
+            else
+            {
+                <p class="text-muted fst-italic mb-4">@L["Details_NoDescription"]</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(item.SecretQuestion))
+            {
+                <div class="secret-box">
+                    <div class="d-flex align-items-center gap-2 small text-uppercase fw-bold mb-1" style="color: var(--brand-start);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <span>@L["Details_SecretQuestion"]</span>
+                    </div>
+                    <div class="fw-semibold text-dark">@item.SecretQuestion</div>
+                </div>
+            }
+        </article>
+    </div>
+
+    <!-- Right Column: Sticky Contact & Handover Controls -->
+    <div class="col-lg-4">
+        <aside class="detail-sidebar-card">
+            <!-- Contact Box -->
+            <div class="contact-box mb-3">
+                <div class="small text-uppercase fw-bold text-secondary mb-1">@L["Details_Contact"]</div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="fw-bold text-dark text-break" id="contactText">@item.ContactInfo</div>
+                    <button type="button" class="btn btn-sm btn-light border rounded-3 flex-shrink-0" id="copyContactBtn" title="Copy">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="d-flex flex-column gap-2 small mb-4 pb-3 border-bottom">
+                @if (!string.IsNullOrWhiteSpace(item.AuthorName))
+                {
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="text-secondary">@L["Details_Author"]</span>
+                        <span class="fw-semibold text-dark text-end">
+                            @item.AuthorName@(!string.IsNullOrWhiteSpace(item.AuthorGroup) ? $" ({item.AuthorGroup})" : "")
+                        </span>
+                    </div>
+                }
+                <div class="d-flex justify-content-between">
+                    <span class="text-secondary">@L["Details_PostedAt"]</span>
+                    <span class="fw-semibold text-dark">@item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-secondary">@L["Filter_Location"]</span>
+                    <span class="fw-semibold text-dark">@L[item.LocationKey]</span>
+                </div>
+                @if (item.HandedOverAt.HasValue)
+                {
+                    <div class="d-flex justify-content-between">
+                        <span class="text-secondary">@L["Details_HandedOverAt"]</span>
+                        <span class="fw-semibold text-dark">@item.HandedOverAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                }
+            </div>
+
+            <!-- 24h Handover Actions (Author Only) -->
+            @if (item.Status == ItemStatus.Active)
+            {
+                @if (Model.CanManageStatus)
+                {
+                    <form method="post" asp-page-handler="MarkHandedOver" asp-route-id="@item.Id"
+                          data-confirm="@L["Details_MarkHandedOverConfirm"]"
+                          onsubmit="return confirm(this.dataset.confirm);">
+                        <button type="submit" class="btn btn-success w-100 rounded-3 py-2.5 fw-bold shadow-sm" style="padding: 0.72rem 1rem;">
+                            &#10003; @L["Details_MarkHandedOver"]
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="small text-secondary bg-light border rounded-3 p-3 d-flex align-items-start gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <span>@L["Details_OwnerOnlyNotice"]</span>
+                    </div>
+                }
+            }
+            else if (item.Status == ItemStatus.HandedOver)
+            {
+                <div class="grace-progress-wrap mb-3">
+                    <div class="d-flex justify-content-between align-items-center small fw-bold mb-1" style="color: var(--grace-text);">
+                        <span>&#9201; @hoursText</span>
+                        <span>@pctLeft%</span>
+                    </div>
+                    <div class="grace-progress-bar mb-2">
+                        <div class="grace-progress-fill" style="width: @(pctLeft)%;"></div>
+                    </div>
+                    <div class="small text-secondary">@L["Details_HandedOverNotice"]</div>
+                </div>
+
+                @if (Model.CanManageStatus)
+                {
+                    <form method="post" asp-page-handler="UndoHandover" asp-route-id="@item.Id">
+                        <button type="submit" class="btn btn-outline-warning text-dark w-100 rounded-3 fw-bold" style="padding: 0.65rem 1rem;">
+                            &#8634; @L["Details_UndoHandover"]
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="small text-secondary bg-light border rounded-3 p-3 d-flex align-items-start gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-1" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <span>@L["Details_OwnerOnlyNotice"]</span>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-secondary border-0 rounded-3 small mb-0" role="alert">
+                    @L["Details_ArchivedNotice"]
+                </div>
+            }
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const btn = document.getElementById('copyContactBtn');
+            const textEl = document.getElementById('contactText');
+            if (!btn || !textEl || !navigator.clipboard) return;
+            btn.addEventListener('click', function () {
+                navigator.clipboard.writeText(textEl.textContent.trim()).then(function () {
+                    const prev = btn.innerHTML;
+                    btn.innerHTML = '&#10003;';
+                    btn.classList.add('btn-success', 'text-white');
+                    btn.classList.remove('btn-light');
+                    setTimeout(function () {
+                        btn.innerHTML = prev;
+                        btn.classList.remove('btn-success', 'text-white');
+                        btn.classList.add('btn-light');
+                    }, 1500);
+                });
+            });
+        })();
+    </script>
+}

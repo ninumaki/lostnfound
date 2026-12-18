@@ -1,0 +1,215 @@
+@page
+@model CreateModel
+@{
+    ViewData["Title"] = L["Create_Title"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a asp-page="/Index" class="d-inline-flex align-items-center gap-1 text-decoration-none text-secondary small fw-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <span>@L["Details_Back"]</span>
+            </a>
+        </div>
+
+        <div class="uni-card p-4 p-md-5">
+            <div class="mb-4">
+                <h1 class="h3 fw-extrabold mb-1" style="font-weight: 800; letter-spacing: -0.02em;">@L["Create_Title"]</h1>
+                <p class="text-secondary small mb-0">@L["Create_Subtitle"]</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3" role="alert"></div>
+
+                <!-- Item Type Interactive Cards -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-uppercase text-secondary mb-2">
+                        @L["Label_Type"] <span class="text-danger">*</span>
+                    </label>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check" asp-for="Input.Type" value="@ItemType.Lost" id="typeLost" autocomplete="off" />
+                            <label class="type-selector-card type-selector-lost w-100" for="typeLost">
+                                <span class="type-icon-box" style="background: var(--lost-bg); color: var(--lost-text);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                        <path d="M12 17h.01" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div class="fw-bold text-dark">@L["Type_Lost"]</div>
+                                    <div class="small text-secondary">@L["Stat_LostCount"]</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check" asp-for="Input.Type" value="@ItemType.Found" id="typeFound" autocomplete="off" />
+                            <label class="type-selector-card type-selector-found w-100" for="typeFound">
+                                <span class="type-icon-box" style="background: var(--found-bg); color: var(--found-text);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                        <path d="m9 11 3 3L22 4" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div class="fw-bold text-dark">@L["Type_Found"]</div>
+                                    <div class="small text-secondary">@L["Stat_FoundCount"]</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.Type" class="text-danger small"></span>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label asp-for="Input.Title" class="form-label fw-bold small text-secondary">@L["Label_Title"] <span class="text-danger">*</span></label>
+                    <input asp-for="Input.Title" class="form-control" maxlength="100" placeholder="@L["Placeholder_Title"]" />
+                    <span asp-validation-for="Input.Title" class="text-danger small"></span>
+                </div>
+
+                <!-- Category & Location -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Input.CategoryKey" class="form-label fw-bold small text-secondary">@L["Label_Category"] <span class="text-danger">*</span></label>
+                        <select asp-for="Input.CategoryKey" class="form-select">
+                            @foreach (var cat in ItemCatalog.Categories)
+                            {
+                                <option value="@cat">@L[cat]</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.CategoryKey" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.LocationKey" class="form-label fw-bold small text-secondary">@L["Label_Location"] <span class="text-danger">*</span></label>
+                        <select asp-for="Input.LocationKey" class="form-select">
+                            @foreach (var loc in ItemCatalog.Locations)
+                            {
+                                <option value="@loc">@L[loc]</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.LocationKey" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Input.Description" class="form-label fw-bold small text-secondary">@L["Label_Description"]</label>
+                    <textarea asp-for="Input.Description" class="form-control" rows="3" maxlength="500"
+                              placeholder="@L["Placeholder_Description"]"></textarea>
+                    <span asp-validation-for="Input.Description" class="text-danger small"></span>
+                </div>
+
+                <!-- Secret Verification Question -->
+                <div class="mb-3">
+                    <label asp-for="Input.SecretQuestion" class="form-label fw-bold small text-secondary">@L["Label_SecretQuestion"]</label>
+                    <input asp-for="Input.SecretQuestion" class="form-control" maxlength="150"
+                           placeholder="@L["Placeholder_SecretQuestion"]" />
+                    <div class="form-text">@L["Help_SecretQuestion"]</div>
+                    <span asp-validation-for="Input.SecretQuestion" class="text-danger small"></span>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="mb-4">
+                    <label asp-for="Input.ContactInfo" class="form-label fw-bold small text-secondary">@L["Label_ContactInfo"] <span class="text-danger">*</span></label>
+                    <input asp-for="Input.ContactInfo" class="form-control" maxlength="100"
+                           placeholder="@L["Placeholder_ContactInfo"]" />
+                    <span asp-validation-for="Input.ContactInfo" class="text-danger small"></span>
+                </div>
+
+                <!-- Drag & Drop Photo Upload -->
+                <div class="mb-4">
+                    <label asp-for="Input.Photo" class="form-label fw-bold small text-secondary">@L["Label_Photo"]</label>
+                    <label for="photoInput" class="upload-dropzone d-block w-100" id="photoDropzone">
+                        <div id="uploadPrompt">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white border shadow-sm mb-2" style="width: 44px; height: 44px; color: var(--brand-start);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg>
+                            </div>
+                            <div class="fw-semibold text-dark small">@L["Label_Photo"]</div>
+                        </div>
+                        <input asp-for="Input.Photo" type="file" class="d-none" accept=".jpg,.jpeg,.png,.webp" id="photoInput" />
+                        <div id="photoPreviewWrap" class="d-none">
+                            <img id="photoPreview" src="" alt="Preview" class="rounded-3 shadow-sm mb-2" style="max-height: 210px; max-width: 100%; object-fit: contain;" />
+                            <div>
+                                <span id="photoFileName" class="small text-secondary fw-medium"></span>
+                            </div>
+                        </div>
+                    </label>
+                    <span asp-validation-for="Input.Photo" class="text-danger small"></span>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-uni-primary px-4 py-2.5" style="padding: 0.7rem 1.6rem;">
+                        @L["Btn_Submit"]
+                    </button>
+                    <a asp-page="/Index" class="btn btn-light border rounded-3 px-4 py-2 fw-semibold text-secondary">
+                        @L["Btn_Cancel"]
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const input = document.getElementById('photoInput');
+            const dropzone = document.getElementById('photoDropzone');
+            const promptEl = document.getElementById('uploadPrompt');
+            const wrap = document.getElementById('photoPreviewWrap');
+            const img = document.getElementById('photoPreview');
+            const fileNameEl = document.getElementById('photoFileName');
+            if (!input || !wrap || !img) return;
+
+            function showPreview(file) {
+                if (!file) {
+                    wrap.classList.add('d-none');
+                    promptEl.classList.remove('d-none');
+                    img.src = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                    fileNameEl.textContent = file.name;
+                    promptEl.classList.add('d-none');
+                    wrap.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            input.addEventListener('change', function () {
+                showPreview(input.files && input.files[0]);
+            });
+
+            if (dropzone) {
+                ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, function (e) {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                }));
+                ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, function (e) {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                }));
+                dropzone.addEventListener('drop', function (e) {
+                    const files = e.dataTransfer && e.dataTransfer.files;
+                    if (files && files.length > 0) {
+                        input.files = files;
+                        showPreview(files[0]);
+                    }
+                });
+            }
+        })();
+    </script>
+}

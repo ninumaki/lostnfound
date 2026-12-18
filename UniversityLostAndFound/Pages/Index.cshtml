@@ -1,0 +1,321 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = L["Nav_Home"];
+    var showHandedOverTab = string.Equals(Model.Tab, "handedover", StringComparison.OrdinalIgnoreCase);
+}
+
+<!-- Hero Section + Built-in Summary Stats -->
+<section class="uni-hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <div class="hero-eyebrow mb-3">
+                <span class="hero-eyebrow-dot"></span>
+                <span>@L["AppTitle"]</span>
+            </div>
+            <h1 class="hero-title mb-3">@L["Hero_Title"]</h1>
+            <p class="hero-subtitle mb-4">@L["Hero_Subtitle"]</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-uni-light d-inline-flex align-items-center gap-2" asp-page="/Create">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span>@L["Nav_ReportItem"]</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="row g-3">
+                <div class="col-sm-6 col-lg-12 col-xl-6">
+                    <div class="hero-stat-card h-100">
+                        <div class="hero-stat-label mb-2">@L["Stat_ActiveItems"]</div>
+                        <div class="hero-stat-value mb-2">@Model.TotalActiveCount</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="hero-mini-pill">
+                                <span class="dot-lost"></span>@L["Stat_LostCount"]: @Model.TotalActiveLostCount
+                            </span>
+                            <span class="hero-mini-pill">
+                                <span class="dot-found"></span>@L["Stat_FoundCount"]: @Model.TotalActiveFoundCount
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-12 col-xl-6">
+                    <div class="hero-stat-card h-100">
+                        <div class="hero-stat-label mb-2">@L["Stat_ReturnedArchived"]</div>
+                        <div class="hero-stat-value text-emerald mb-2" style="color: #6ee7b7;">@Model.TotalReturnedArchivedCount</div>
+                        <div class="small" style="color: rgba(226, 232, 240, 0.72);">
+                            @L["Status_HandedOver"] + @L["Status_Archived"]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Floating Filter Dock -->
+<section class="filter-dock mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label small fw-bold text-secondary mb-1" for="TypeFilter">@L["Filter_Type"]</label>
+            <select class="form-select" id="TypeFilter" name="TypeFilter">
+                <option value="">@L["Type_All"]</option>
+                <option value="@ItemType.Lost" selected="@(Model.TypeFilter == ItemType.Lost)">@L["Type_Lost"]</option>
+                <option value="@ItemType.Found" selected="@(Model.TypeFilter == ItemType.Found)">@L["Type_Found"]</option>
+            </select>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label small fw-bold text-secondary mb-1" for="CategoryFilter">@L["Filter_Category"]</label>
+            <select class="form-select" id="CategoryFilter" name="CategoryFilter">
+                <option value="">@L["Cat_All"]</option>
+                @foreach (var cat in ItemCatalog.Categories)
+                {
+                    <option value="@cat" selected="@(Model.CategoryFilter == cat)">@L[cat]</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label small fw-bold text-secondary mb-1" for="LocationFilter">@L["Filter_Location"]</label>
+            <select class="form-select" id="LocationFilter" name="LocationFilter">
+                <option value="">@L["Loc_All"]</option>
+                @foreach (var loc in ItemCatalog.Locations)
+                {
+                    <option value="@loc" selected="@(Model.LocationFilter == loc)">@L[loc]</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label small fw-bold text-secondary mb-1" for="SearchQuery">@L["Filter_Search"]</label>
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input type="text" class="form-control" id="SearchQuery" name="SearchQuery"
+                       value="@Model.SearchQuery" placeholder="@L["Filter_SearchPlaceholder"]" />
+            </div>
+        </div>
+
+        <div class="col-lg-2 d-flex gap-2">
+            <button type="submit" class="btn btn-uni-primary flex-grow-1 py-2">@L["Btn_Filter"]</button>
+            @if (Model.HasFilters)
+            {
+                <a asp-page="/Index" class="btn btn-light border rounded-3 px-3 d-inline-flex align-items-center justify-content-center" title="@L["Btn_Reset"]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </a>
+            }
+        </div>
+    </form>
+</section>
+
+<!-- Segmented Tabs: Active Items & Recently Handed Over (24h Grace Period) -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <ul class="nav uni-tabs" id="itemsTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(!showHandedOverTab ? "active" : "")"
+                    id="active-tab" data-bs-toggle="pill" data-bs-target="#active-pane"
+                    type="button" role="tab" aria-controls="active-pane" aria-selected="@(!showHandedOverTab)">
+                <span>@L["Tab_ActiveItems"]</span>
+                <span class="tab-count">@Model.ActiveItems.Count</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(showHandedOverTab ? "active" : "")"
+                    id="handedover-tab" data-bs-toggle="pill" data-bs-target="#handedover-pane"
+                    type="button" role="tab" aria-controls="handedover-pane" aria-selected="@(showHandedOverTab)">
+                <span>@L["Tab_RecentlyHandedOver"]</span>
+                <span class="tab-count @(Model.HandedOverItems.Count > 0 ? "tab-count-grace" : "")">@Model.HandedOverItems.Count</span>
+            </button>
+        </li>
+    </ul>
+</div>
+
+<div class="tab-content" id="itemsTabsContent">
+    <!-- Active Items Grid -->
+    <div class="tab-pane fade @(!showHandedOverTab ? "show active" : "")" id="active-pane" role="tabpanel" aria-labelledby="active-tab">
+        @if (Model.ActiveItems.Count == 0)
+        {
+            <div class="empty-state-box">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-4 bg-light text-secondary mb-3" style="width: 60px; height: 60px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </div>
+                <p class="text-secondary fw-medium mb-3">@L["Empty_Active"]</p>
+                @if (Model.HasFilters)
+                {
+                    <a asp-page="/Index" class="btn btn-uni-primary">@L["Btn_Reset"]</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var item in Model.ActiveItems)
+                {
+                    <div class="col">
+                        <article class="card uni-card h-100">
+                            <div class="uni-card-media">
+                                @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                                {
+                                    <img src="@item.ImagePath" alt="@item.Title" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <partial name="_CategoryCover" model="item.CategoryKey" />
+                                }
+
+                                <span class="status-pill @(item.Type == ItemType.Lost ? "pill-lost" : "pill-found") position-absolute top-0 start-0 m-3 shadow-sm">
+                                    <span class="@(item.Type == ItemType.Lost ? "dot-lost" : "dot-found")"></span>
+                                    @(item.Type == ItemType.Lost ? L["Type_Lost"] : L["Type_Found"])
+                                </span>
+                            </div>
+
+                            <div class="card-body d-flex flex-column p-3 p-md-4">
+                                <div class="d-flex flex-wrap gap-1.5 mb-2" style="gap: 0.4rem;">
+                                    <span class="meta-chip">@L[item.CategoryKey]</span>
+                                    <span class="meta-chip">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                            <circle cx="12" cy="10" r="3" />
+                                        </svg>
+                                        @L[item.LocationKey]
+                                    </span>
+                                </div>
+
+                                <h2 class="h5 fw-bold mb-2 lh-sm">
+                                    <a asp-page="/Details" asp-route-id="@item.Id" class="uni-card-title-link text-decoration-none text-dark stretched-link">
+                                        @item.Title
+                                    </a>
+                                </h2>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                {
+                                    <p class="text-secondary small text-clamp-2 mb-3">@item.Description</p>
+                                }
+                                else
+                                {
+                                    <p class="text-muted small fst-italic mb-3">@L["Details_NoDescription"]</p>
+                                }
+
+                                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center small">
+                                    <span class="text-muted d-inline-flex align-items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="M12 6v6l4 2" />
+                                        </svg>
+                                        @item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                    </span>
+                                    <span class="fw-bold d-inline-flex align-items-center gap-1" style="color: var(--brand-start);">
+                                        @L["Card_ViewDetails"]
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M5 12h14M13 5l7 7-7 7" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Recently Handed Over (24h Grace Period) Tab -->
+    <div class="tab-pane fade @(showHandedOverTab ? "show active" : "")" id="handedover-pane" role="tabpanel" aria-labelledby="handedover-tab">
+        <div class="grace-progress-wrap d-flex align-items-start gap-3 p-3 p-md-4 mb-4">
+            <div class="rounded-3 bg-warning bg-opacity-25 text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                </svg>
+            </div>
+            <div>
+                <div class="fw-bold text-dark mb-1">@L["Tab_RecentlyHandedOver"]</div>
+                <div class="small text-secondary mb-0">@L["GracePeriod_Desc"]</div>
+            </div>
+        </div>
+
+        @if (Model.HandedOverItems.Count == 0)
+        {
+            <div class="empty-state-box">
+                <p class="text-secondary fw-medium mb-0">@L["Empty_HandedOver"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var item in Model.HandedOverItems)
+                {
+                    var hoursLeft = IndexModel.GetRemainingHours(item);
+                    var pctLeft = Math.Clamp((int)Math.Round(hoursLeft / 24.0 * 100.0), 4, 100);
+                    var hoursText = hoursLeft < 1
+                        ? L["GracePeriod_LessThanHour"].Value
+                        : string.Format(L["GracePeriod_HoursLeft"].Value, (int)Math.Ceiling(hoursLeft));
+
+                    <div class="col">
+                        <article class="card uni-card h-100">
+                            <div class="uni-card-media">
+                                @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                                {
+                                    <img src="@item.ImagePath" alt="@item.Title" style="opacity: 0.85;" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <partial name="_CategoryCover" model="item.CategoryKey" />
+                                }
+
+                                <span class="status-pill pill-grace position-absolute top-0 start-0 m-3 shadow-sm">
+                                    &#10003; @L["Status_HandedOver"]
+                                </span>
+                            </div>
+
+                            <div class="card-body d-flex flex-column p-3 p-md-4">
+                                <div class="grace-progress-wrap mb-3">
+                                    <div class="d-flex justify-content-between align-items-center small fw-bold mb-1" style="color: var(--grace-text);">
+                                        <span>@hoursText</span>
+                                        <span>@pctLeft%</span>
+                                    </div>
+                                    <div class="grace-progress-bar">
+                                        <div class="grace-progress-fill" style="width: @(pctLeft)%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap mb-2" style="gap: 0.4rem;">
+                                    <span class="status-pill @(item.Type == ItemType.Lost ? "pill-lost" : "pill-found")" style="padding: 0.2rem 0.6rem;">
+                                        @(item.Type == ItemType.Lost ? L["Type_Lost"] : L["Type_Found"])
+                                    </span>
+                                    <span class="meta-chip">@L[item.LocationKey]</span>
+                                </div>
+
+                                <h2 class="h5 fw-bold mb-2 lh-sm">
+                                    <a asp-page="/Details" asp-route-id="@item.Id" class="uni-card-title-link text-decoration-none text-dark stretched-link">
+                                        @item.Title
+                                    </a>
+                                </h2>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                {
+                                    <p class="text-secondary small text-clamp-2 mb-3">@item.Description</p>
+                                }
+
+                                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center small">
+                                    <span class="text-muted">@(item.HandedOverAt?.ToLocalTime().ToString("dd.MM.yyyy HH:mm"))</span>
+                                    <span class="fw-bold" style="color: var(--brand-start);">@L["Card_ViewDetails"] &rarr;</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

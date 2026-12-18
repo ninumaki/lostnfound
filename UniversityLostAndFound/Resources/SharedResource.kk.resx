@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Университеттің табылған заттар бюросы</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Басты бет</value></data>
+  <data name="Nav_ReportItem" xml:space="preserve"><value>Хабарландыру қосу</value></data>
+  <data name="Footer_Text" xml:space="preserve"><value>Университеттің табылған заттар қызметі</value></data>
+
+  <data name="Type_All" xml:space="preserve"><value>Барлығы</value></data>
+  <data name="Type_Lost" xml:space="preserve"><value>Жоғалды</value></data>
+  <data name="Type_Found" xml:space="preserve"><value>Табылды</value></data>
+
+  <data name="Status_Active" xml:space="preserve"><value>Белсенді</value></data>
+  <data name="Status_HandedOver" xml:space="preserve"><value>Иесіне тапсырылды</value></data>
+  <data name="Status_Archived" xml:space="preserve"><value>Мұрағатта</value></data>
+
+  <data name="Cat_All" xml:space="preserve"><value>Барлық санаттар</value></data>
+  <data name="Cat_Tech" xml:space="preserve"><value>Техника және гаджеттер</value></data>
+  <data name="Cat_Docs" xml:space="preserve"><value>Құжаттар мен карталар</value></data>
+  <data name="Cat_Keys" xml:space="preserve"><value>Кілттер</value></data>
+  <data name="Cat_Clothes" xml:space="preserve"><value>Киім және аксессуарлар</value></data>
+  <data name="Cat_Other" xml:space="preserve"><value>Басқа</value></data>
+
+  <data name="Loc_All" xml:space="preserve"><value>Барлық орындар</value></data>
+  <data name="Loc_Building1" xml:space="preserve"><value>№1 ғимарат</value></data>
+  <data name="Loc_Building2" xml:space="preserve"><value>№2 ғимарат</value></data>
+  <data name="Loc_Dorm" xml:space="preserve"><value>Жатақхана</value></data>
+  <data name="Loc_Canteen" xml:space="preserve"><value>Асхана</value></data>
+  <data name="Loc_Library" xml:space="preserve"><value>Кітапхана</value></data>
+
+  <data name="Hero_Title" xml:space="preserve"><value>Кампустың табылған заттар бюросы</value></data>
+  <data name="Hero_Subtitle" xml:space="preserve"><value>Жоғалған заттар туралы тез хабарлаңыз немесе табылған заттарды студенттерге қайтаруға көмектесіңіз.</value></data>
+  <data name="Stat_ActiveItems" xml:space="preserve"><value>Белсенді хабарландырулар</value></data>
+  <data name="Stat_ReturnedArchived" xml:space="preserve"><value>Қайтарылған және мұрағатта</value></data>
+  <data name="Stat_LostCount" xml:space="preserve"><value>Жоғалды</value></data>
+  <data name="Stat_FoundCount" xml:space="preserve"><value>Табылды</value></data>
+
+  <data name="Filter_Type" xml:space="preserve"><value>Түрі</value></data>
+  <data name="Filter_Category" xml:space="preserve"><value>Санат</value></data>
+  <data name="Filter_Location" xml:space="preserve"><value>Орны</value></data>
+  <data name="Filter_Search" xml:space="preserve"><value>Іздеу</value></data>
+  <data name="Filter_SearchPlaceholder" xml:space="preserve"><value>Атауы немесе сипаттамасы бойынша іздеу...</value></data>
+  <data name="Btn_Filter" xml:space="preserve"><value>Іздеу</value></data>
+  <data name="Btn_Reset" xml:space="preserve"><value>Тазарту</value></data>
+
+  <data name="Tab_ActiveItems" xml:space="preserve"><value>Белсенді хабарландырулар</value></data>
+  <data name="Tab_RecentlyHandedOver" xml:space="preserve"><value>Жақында тапсырылғандар (24 сағ. буфер)</value></data>
+  <data name="GracePeriod_Desc" xml:space="preserve"><value>Бұл заттар тапсырылды деп белгіленген және тапсырылған сәттен бастап 24 сағаттан кейін автоматты түрде мұрағатқа өтеді. Қателік болса, хабарландыру бетінде тапсыруды болдырмауға болады.</value></data>
+  <data name="GracePeriod_HoursLeft" xml:space="preserve"><value>Мұрағаттауға {0} сағ. қалды</value></data>
+  <data name="GracePeriod_LessThanHour" xml:space="preserve"><value>Мұрағаттауға 1 сағ. аз қалды</value></data>
+
+  <data name="Card_ViewDetails" xml:space="preserve"><value>Толығырақ</value></data>
+  <data name="Card_NoPhoto" xml:space="preserve"><value>Фото жоқ</value></data>
+  <data name="Empty_Active" xml:space="preserve"><value>Таңдалған сүзгілер бойынша белсенді хабарландырулар табылмады.</value></data>
+  <data name="Empty_HandedOver" xml:space="preserve"><value>Қазіргі уақытта 24 сағаттық буферде заттар жоқ.</value></data>
+
+  <data name="Create_Title" xml:space="preserve"><value>Жаңа хабарландыру қосу</value></data>
+  <data name="Create_Subtitle" xml:space="preserve"><value>Төмендегі өрістерді толтырыңыз — ақылды іздеу жүйесі ықтимал сәйкестіктерді автоматты түрде тексереді.</value></data>
+  <data name="Label_Type" xml:space="preserve"><value>Хабарландыру түрі</value></data>
+  <data name="Label_Title" xml:space="preserve"><value>Атауы</value></data>
+  <data name="Placeholder_Title" xml:space="preserve"><value>Мысалы, Қара AirPods Pro қабы</value></data>
+  <data name="Label_Category" xml:space="preserve"><value>Санат</value></data>
+  <data name="Label_Location" xml:space="preserve"><value>Кампустағы орны</value></data>
+  <data name="Label_Description" xml:space="preserve"><value>Сипаттама (міндетті емес)</value></data>
+  <data name="Placeholder_Description" xml:space="preserve"><value>Ерекше белгілері, түсі, шамамен уақыты...</value></data>
+  <data name="Label_SecretQuestion" xml:space="preserve"><value>Тексеру сұрағы (міндетті емес)</value></data>
+  <data name="Placeholder_SecretQuestion" xml:space="preserve"><value>Мысалы, Құлыптау экранында қандай сурет тұр?</value></data>
+  <data name="Help_SecretQuestion" xml:space="preserve"><value>Затты тапсырмас бұрын нақты иесін анықтауға көмектеседі.</value></data>
+  <data name="Label_ContactInfo" xml:space="preserve"><value>Байланыс (Telegram немесе телефон)</value></data>
+  <data name="Placeholder_ContactInfo" xml:space="preserve"><value>Мысалы, @username немесе +7 701 123 45 67</value></data>
+  <data name="Label_Photo" xml:space="preserve"><value>Фотосурет (.jpg, .png, .webp — 5 МБ дейін)</value></data>
+  <data name="Btn_Submit" xml:space="preserve"><value>Жариялау</value></data>
+  <data name="Btn_Cancel" xml:space="preserve"><value>Бас тарту</value></data>
+
+  <data name="Err_Required" xml:space="preserve"><value>Бұл өріс міндетті түрде толтырылуы керек.</value></data>
+  <data name="Err_InvalidCategory" xml:space="preserve"><value>Дұрыс санатты таңдаңыз.</value></data>
+  <data name="Err_InvalidLocation" xml:space="preserve"><value>Дұрыс орынды таңдаңыз.</value></data>
+  <data name="Err_InvalidImageType" xml:space="preserve"><value>Тек .jpg, .png және .webp суреттеріне рұқсат етіледі.</value></data>
+  <data name="Err_ImageTooLarge" xml:space="preserve"><value>Сурет өлшемі 5 МБ-тан аспауы керек.</value></data>
+
+  <data name="Details_Title" xml:space="preserve"><value>Хабарландыру туралы мәлімет</value></data>
+  <data name="Details_Back" xml:space="preserve"><value>Тізімге оралу</value></data>
+  <data name="Details_PostedAt" xml:space="preserve"><value>Жарияланған уақыты</value></data>
+  <data name="Details_HandedOverAt" xml:space="preserve"><value>Тапсырылған уақыты</value></data>
+  <data name="Details_Contact" xml:space="preserve"><value>Байланыс</value></data>
+  <data name="Details_SecretQuestion" xml:space="preserve"><value>Тексеру сұрағы</value></data>
+  <data name="Details_NoDescription" xml:space="preserve"><value>Қосымша сипаттама көрсетілмеген.</value></data>
+  <data name="Details_MarkHandedOver" xml:space="preserve"><value>Тапсырылды деп белгілеу</value></data>
+  <data name="Details_MarkHandedOverConfirm" xml:space="preserve"><value>Бұл зат иесіне тапсырылғанын растайсыз ба? Хабарландыру 24 сағат бойы көрініп тұрады, содан кейін автоматты түрде мұрағатталады.</value></data>
+  <data name="Details_UndoHandover" xml:space="preserve"><value>Тапсыруды болдырмау</value></data>
+  <data name="Details_HandedOverNotice" xml:space="preserve"><value>Бұл хабарландыру 24 сағаттық буферде тұр және автоматты түрде мұрағатқа өтеді.</value></data>
+  <data name="Details_ArchivedNotice" xml:space="preserve"><value>Бұл хабарландыру мұрағатталған.</value></data>
+  <data name="Details_CreatedSuccess" xml:space="preserve"><value>Хабарландыруыңыз сәтті жарияланды!</value></data>
+  <data name="Details_StatusUpdated" xml:space="preserve"><value>Хабарландыру мәртебесі жаңартылды.</value></data>
+
+  <data name="Match_BannerTitle" xml:space="preserve"><value>Ықтимал сәйкестіктер табылды!</value></data>
+  <data name="Match_BannerSubtitle" xml:space="preserve"><value>Соңғы 14 күнде осы санаттағы қарама-қарсы түрдегі ұқсас белсенді хабарландырулар табылды:</value></data>
+
+  <data name="Loc_MainBuilding" xml:space="preserve"><value>Бас ғимарат</value></data>
+  <data name="Loc_Building3" xml:space="preserve"><value>№3 ғимарат</value></data>
+  <data name="Loc_Building4" xml:space="preserve"><value>№4 ғимарат</value></data>
+  <data name="Loc_Building5" xml:space="preserve"><value>№5 ғимарат</value></data>
+  <data name="Loc_Building6" xml:space="preserve"><value>№6 ғимарат</value></data>
+  <data name="Loc_Building7" xml:space="preserve"><value>№7 ғимарат</value></data>
+  <data name="Loc_Building8" xml:space="preserve"><value>№8 ғимарат</value></data>
+  <data name="Loc_Building9" xml:space="preserve"><value>№9 ғимарат</value></data>
+  <data name="Loc_StudentPalace" xml:space="preserve"><value>Студенттер сарайы</value></data>
+  <data name="Loc_Seikhun" xml:space="preserve"><value>СЕЙХУН</value></data>
+  <data name="Loc_Dorm3" xml:space="preserve"><value>№3 жатақхана</value></data>
+  <data name="Loc_Dorm5" xml:space="preserve"><value>№5 жатақхана</value></data>
+  <data name="Loc_Dorm8" xml:space="preserve"><value>№8 ғимараттағы жатақхана</value></data>
+  <data name="Auth_LoginRequiredForCreate" xml:space="preserve"><value>Хабарландыру қосу үшін алдымен кіріңіз немесе тіркеліңіз.</value></data>
+  <data name="Details_Author" xml:space="preserve"><value>Авторы</value></data>
+
+  <data name="Auth_SignIn" xml:space="preserve"><value>Кіру</value></data>
+  <data name="Auth_SignOut" xml:space="preserve"><value>Шығу</value></data>
+  <data name="Auth_Profile" xml:space="preserve"><value>Менің профилім</value></data>
+  <data name="Auth_Title" xml:space="preserve"><value>Студентті авторизациялау</value></data>
+  <data name="Auth_Subtitle" xml:space="preserve"><value>Email немесе телефон нөміріне келетін бір реттік код арқылы кіріңіз немесе тіркеліңіз (локальды тест режимі).</value></data>
+  <data name="Auth_TabLogin" xml:space="preserve"><value>Код арқылы кіру</value></data>
+  <data name="Auth_TabRegister" xml:space="preserve"><value>Тіркелу</value></data>
+  <data name="Auth_FullName" xml:space="preserve"><value>Аты-жөні (ТАӘ)</value></data>
+  <data name="Auth_PlaceholderFullName" xml:space="preserve"><value>Мысалы, Серіков Нұрдәулет</value></data>
+  <data name="Auth_Contact" xml:space="preserve"><value>Email немесе телефон нөмірі</value></data>
+  <data name="Auth_PlaceholderContact" xml:space="preserve"><value>student@uni.edu.kz немесе +7 701 123 45 67</value></data>
+  <data name="Auth_Building" xml:space="preserve"><value>Оқитын ғимараты</value></data>
+  <data name="Auth_StudyGroup" xml:space="preserve"><value>Оқу тобы</value></data>
+  <data name="Auth_PlaceholderGroup" xml:space="preserve"><value>Мысалы, IT-23-1</value></data>
+  <data name="Auth_SendCode" xml:space="preserve"><value>Код алу</value></data>
+  <data name="Auth_VerifyAndSignIn" xml:space="preserve"><value>Кодты растап кіру</value></data>
+  <data name="Auth_CodeLabel" xml:space="preserve"><value>6 таңбалы растау коды</value></data>
+  <data name="Auth_CodePlaceholder" xml:space="preserve"><value>6 таңбалы кодты енгізіңіз</value></data>
+  <data name="Auth_ChangeContact" xml:space="preserve"><value>Email / нөмірді өзгерту</value></data>
+  <data name="Auth_ResendCode" xml:space="preserve"><value>Жаңа код жіберу</value></data>
+  <data name="Auth_LocalTestBadge" xml:space="preserve"><value>Локальды тест режимі — код осында көрсетіледі</value></data>
+  <data name="Auth_LocalTestCodeDesc" xml:space="preserve"><value>Локальды тест режимінде нақты SMS/Email орнына {0} үшін бір реттік кодыңыз:</value></data>
+  <data name="Auth_UseCodeBtn" xml:space="preserve"><value>Кодты қою</value></data>
+  <data name="Auth_DemoHint" xml:space="preserve"><value>Жылдам тексеруге арналған тест аккаунт:</value></data>
+  <data name="Auth_CompleteProfileTitle" xml:space="preserve"><value>Тіркелуді аяқтаңыз</value></data>
+  <data name="Auth_CompleteProfileDesc" xml:space="preserve"><value>Бұл байланыс әлі тіркелмеген. Аккаунт ашу үшін студент деректері мен растау кодын енгізіңіз.</value></data>
+  <data name="Auth_ErrInvalidContact" xml:space="preserve"><value>Дұрыс email немесе телефон нөмірін енгізіңіз.</value></data>
+  <data name="Auth_ErrInvalidCode" xml:space="preserve"><value>Растау коды қате немесе мерзімі өткен.</value></data>
+  <data name="Auth_ErrProfileRequired" xml:space="preserve"><value>Аты-жөніңізді, оқитын ғимаратыңызды және тобыңызды толтырыңыз.</value></data>
+  <data name="Auth_ErrAlreadyRegistered" xml:space="preserve"><value>Бұл email немесе нөмір тіркелген. Код арқылы кіріңіз.</value></data>
+  <data name="Auth_ProfileUpdated" xml:space="preserve"><value>Профиль сәтті жаңартылды!</value></data>
+  <data name="Auth_SaveProfile" xml:space="preserve"><value>Өзгерістерді сақтау</value></data>
+  <data name="Auth_MyReports" xml:space="preserve"><value>Менің хабарландыруларым</value></data>
+  <data name="Auth_NoReportsYet" xml:space="preserve"><value>Сіз әлі хабарландыру жарияламадыңыз.</value></data>
+  <data name="Auth_Institute" xml:space="preserve"><value>Институт</value></data>
+  <data name="Auth_InstituteOptional" xml:space="preserve"><value>Институт (міндетті емес)</value></data>
+  <data name="Auth_PlaceholderInstitute" xml:space="preserve"><value>Мысалы, Инженерия және технологиялар институты</value></data>
+  <data name="Auth_NotSpecified" xml:space="preserve"><value>Көрсетілмеген</value></data>
+  <data name="Auth_EditProfile" xml:space="preserve"><value>Профильді өңдеу</value></data>
+  <data name="Details_OwnerOnlyNotice" xml:space="preserve"><value>Хабарландыру мәртебесін тек оның авторы өзгерте алады.</value></data>
+  <data name="Auth_PhoneNumber" xml:space="preserve"><value>Телефон нөмірі</value></data>
+  <data name="Auth_PhoneNumberOptional" xml:space="preserve"><value>Телефон нөмірі (хабарландырулар үшін)</value></data>
+  <data name="Auth_PlaceholderPhone" xml:space="preserve"><value>Мысалы, +7 701 123 45 67</value></data>
+</root>

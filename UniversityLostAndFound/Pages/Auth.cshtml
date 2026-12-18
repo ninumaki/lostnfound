@@ -1,0 +1,415 @@
+@page
+@model AuthModel
+@{
+    ViewData["Title"] = Model.CurrentUser is not null ? L["Auth_Profile"] : L["Auth_Title"];
+    var isRegisterMode = string.Equals(Model.Mode, "register", StringComparison.OrdinalIgnoreCase);
+}
+
+@if (Model.CurrentUser is not null)
+{
+    var user = Model.CurrentUser;
+    var initials = AuthModel.GetInitials(user.FullName);
+
+    <div class="row g-4 justify-content-center">
+        <!-- Left: Student Profile Card & Edit Form -->
+        <div class="col-lg-5">
+            <div class="uni-card p-4">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                    <div class="user-avatar-lg">@initials</div>
+                    <div class="min-w-0">
+                        <h1 class="h5 fw-bold mb-1 text-truncate">@user.FullName</h1>
+                        <div class="small text-secondary text-truncate">@user.Contact</div>
+                        <div class="d-flex flex-wrap gap-1 mt-2">
+                            @if (!string.IsNullOrWhiteSpace(user.Institute))
+                            {
+                                <span class="meta-chip">@user.Institute</span>
+                            }
+                            <span class="meta-chip">@L[user.BuildingKey]</span>
+                            <span class="status-pill pill-active" style="padding: 0.18rem 0.6rem;">@user.StudyGroup</span>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.ProfileSaved)
+                {
+                    <div class="alert alert-success border-0 rounded-3 small fw-semibold mb-3" role="alert">
+                        &#10003; @L["Auth_ProfileUpdated"]
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger border-0 rounded-3 small fw-medium mb-3" role="alert">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post" asp-page-handler="UpdateProfile">
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label small fw-bold text-secondary">@L["Auth_FullName"]</label>
+                        <input asp-for="FullName" class="form-control" maxlength="120" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">@L["Auth_Contact"]</label>
+                        <input type="text" class="form-control" value="@user.Contact" disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhoneNumber" class="form-label small fw-bold text-secondary">@L["Auth_PhoneNumberOptional"]</label>
+                        <input asp-for="PhoneNumber" class="form-control" type="tel" maxlength="30"
+                               placeholder="@L["Auth_PlaceholderPhone"]" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Institute" class="form-label small fw-bold text-secondary">@L["Auth_InstituteOptional"]</label>
+                        <input asp-for="Institute" class="form-control" maxlength="120"
+                               placeholder="@L["Auth_PlaceholderInstitute"]" />
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-7">
+                            <label asp-for="BuildingKey" class="form-label small fw-bold text-secondary">@L["Auth_Building"]</label>
+                            <select asp-for="BuildingKey" class="form-select">
+                                @foreach (var b in ItemCatalog.StudyBuildings)
+                                {
+                                    <option value="@b">@L[b]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-5">
+                            <label asp-for="StudyGroup" class="form-label small fw-bold text-secondary">@L["Auth_StudyGroup"]</label>
+                            <input asp-for="StudyGroup" class="form-control" maxlength="40" required />
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-uni-primary flex-grow-1">@L["Auth_SaveProfile"]</button>
+                    </div>
+                </form>
+
+                <hr class="my-4" />
+
+                <form method="post" asp-page-handler="Logout">
+                    <button type="submit" class="btn btn-outline-danger w-100 rounded-3 fw-semibold">
+                        @L["Auth_SignOut"]
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Student's Published Reports -->
+        <div class="col-lg-7">
+            <div class="uni-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 fw-bold mb-0">@L["Auth_MyReports"] (@Model.MyItems.Count)</h2>
+                    <a asp-page="/Create" class="btn btn-uni-primary btn-sm">+ @L["Nav_ReportItem"]</a>
+                </div>
+
+                @if (Model.MyItems.Count == 0)
+                {
+                    <div class="empty-state-box py-4">
+                        <p class="text-secondary small mb-3">@L["Auth_NoReportsYet"]</p>
+                        <a asp-page="/Create" class="btn btn-uni-primary btn-sm">+ @L["Nav_ReportItem"]</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var item in Model.MyItems)
+                        {
+                            <a asp-page="/Details" asp-route-id="@item.Id" class="match-mini-card text-decoration-none text-dark d-flex justify-content-between align-items-center gap-3">
+                                <div class="min-w-0">
+                                    <div class="d-flex flex-wrap gap-1 mb-1">
+                                        <span class="status-pill @(item.Type == ItemType.Lost ? "pill-lost" : "pill-found")" style="padding: 0.15rem 0.55rem;">
+                                            @(item.Type == ItemType.Lost ? L["Type_Lost"] : L["Type_Found"])
+                                        </span>
+                                        <span class="meta-chip">@L[item.LocationKey]</span>
+                                    </div>
+                                    <div class="fw-bold text-truncate">@item.Title</div>
+                                    <div class="small text-muted">@item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</div>
+                                </div>
+                                <span class="fw-bold small flex-shrink-0" style="color: var(--brand-start);">@L["Card_ViewDetails"] &rarr;</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6">
+            <div class="uni-card p-4 p-md-5 auth-panel-card">
+                <div class="text-center mb-4">
+                    <div class="auth-icon-badge mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">@L["Auth_Title"]</h1>
+                    <p class="text-secondary small mb-0">@L["Auth_Subtitle"]</p>
+                </div>
+
+                @if (Model.Step != "verify")
+                {
+                    <!-- Mode Switcher: Sign In vs Register -->
+                    <div class="d-flex justify-content-center mb-4">
+                        <div class="uni-tabs w-100 justify-content-center">
+                            <a asp-page="/Auth" asp-route-mode="login" asp-route-returnUrl="@Model.ReturnUrl"
+                               class="nav-link flex-grow-1 justify-content-center @(!isRegisterMode ? "active" : "")">
+                                @L["Auth_TabLogin"]
+                            </a>
+                            <a asp-page="/Auth" asp-route-mode="register" asp-route-returnUrl="@Model.ReturnUrl"
+                               class="nav-link flex-grow-1 justify-content-center @(isRegisterMode ? "active" : "")">
+                                @L["Auth_TabRegister"]
+                            </a>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.ReturnUrl) && Model.ReturnUrl.StartsWith("/Create", StringComparison.OrdinalIgnoreCase))
+                {
+                    <div class="alert alert-primary border-0 rounded-3 small fw-semibold mb-3 d-flex align-items-center gap-2" role="alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>
+                        <span>@L["Auth_LoginRequiredForCreate"]</span>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger border-0 rounded-3 small fw-medium mb-3" role="alert">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                @if (Model.Step == "verify")
+                {
+                    <!-- Local Test Mode Instant Code Box -->
+                    @if (!string.IsNullOrWhiteSpace(Model.DemoGeneratedCode))
+                    {
+                        <div class="local-code-box mb-4">
+                            <div class="d-flex align-items-center gap-2 small fw-bold mb-1" style="color: var(--brand-start);">
+                                <span class="hero-eyebrow-dot"></span>
+                                <span>@L["Auth_LocalTestBadge"]</span>
+                            </div>
+                            <div class="small text-secondary mb-2">
+                                @string.Format(L["Auth_LocalTestCodeDesc"].Value, Model.Contact)
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 bg-white rounded-3 px-3 py-2 border">
+                                <span class="demo-code-digits" id="demoCodeValue">@Model.DemoGeneratedCode</span>
+                                <button type="button" class="btn btn-sm btn-uni-primary" id="autoFillCodeBtn">
+                                    @L["Auth_UseCodeBtn"]
+                                </button>
+                            </div>
+                        </div>
+                    }
+
+                    <form method="post" asp-page-handler="VerifyCode">
+                        <input type="hidden" asp-for="Mode" />
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <input type="hidden" asp-for="Contact" />
+                        <input type="hidden" asp-for="NeedsProfileDetails" />
+                        <input type="hidden" asp-for="DemoGeneratedCode" />
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">@L["Auth_Contact"]</label>
+                            <input type="text" class="form-control" value="@Model.Contact" disabled />
+                        </div>
+
+                        @if (Model.NeedsProfileDetails)
+                        {
+                            <div class="p-3 rounded-3 bg-light border mb-3">
+                                <div class="fw-bold small text-dark mb-1">@L["Auth_CompleteProfileTitle"]</div>
+                                <div class="small text-secondary mb-3">@L["Auth_CompleteProfileDesc"]</div>
+
+                                <div class="mb-3">
+                                    <label asp-for="FullName" class="form-label small fw-bold text-secondary">
+                                        @L["Auth_FullName"] <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="FullName" class="form-control bg-white" maxlength="120"
+                                           placeholder="@L["Auth_PlaceholderFullName"]" required />
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="PhoneNumber" class="form-label small fw-bold text-secondary">
+                                        @L["Auth_PhoneNumberOptional"]
+                                    </label>
+                                    <input asp-for="PhoneNumber" class="form-control bg-white" type="tel" maxlength="30"
+                                           placeholder="@L["Auth_PlaceholderPhone"]" />
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Institute" class="form-label small fw-bold text-secondary">
+                                        @L["Auth_InstituteOptional"]
+                                    </label>
+                                    <input asp-for="Institute" class="form-control bg-white" maxlength="120"
+                                           placeholder="@L["Auth_PlaceholderInstitute"]" />
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-sm-7">
+                                        <label asp-for="BuildingKey" class="form-label small fw-bold text-secondary">
+                                            @L["Auth_Building"] <span class="text-danger">*</span>
+                                        </label>
+                                        <select asp-for="BuildingKey" class="form-select bg-white">
+                                            @foreach (var b in ItemCatalog.StudyBuildings)
+                                            {
+                                                <option value="@b">@L[b]</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <label asp-for="StudyGroup" class="form-label small fw-bold text-secondary">
+                                            @L["Auth_StudyGroup"] <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="StudyGroup" class="form-control bg-white" maxlength="40"
+                                               placeholder="@L["Auth_PlaceholderGroup"]" required />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="mb-4">
+                            <label asp-for="VerificationCode" class="form-label small fw-bold text-secondary">
+                                @L["Auth_CodeLabel"] <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="VerificationCode" id="verificationCodeInput" class="form-control code-input text-center"
+                                   inputmode="numeric" autocomplete="one-time-code" maxlength="6"
+                                   placeholder="000000" required autofocus />
+                        </div>
+
+                        <button type="submit" class="btn btn-uni-primary w-100 py-2.5 mb-3" style="padding: 0.72rem 1rem;">
+                            @L["Auth_VerifyAndSignIn"]
+                        </button>
+                    </form>
+
+                    <div class="d-flex justify-content-between align-items-center small pt-2 border-top">
+                        <a asp-page="/Auth" asp-route-mode="@Model.Mode" asp-route-returnUrl="@Model.ReturnUrl"
+                           class="text-decoration-none text-secondary fw-semibold">
+                            &larr; @L["Auth_ChangeContact"]
+                        </a>
+                        <form method="post" asp-page-handler="ResendCode" class="d-inline">
+                            <input type="hidden" asp-for="Mode" />
+                            <input type="hidden" asp-for="ReturnUrl" />
+                            <input type="hidden" asp-for="Contact" />
+                            <input type="hidden" asp-for="PhoneNumber" />
+                            <input type="hidden" asp-for="FullName" />
+                            <input type="hidden" asp-for="Institute" />
+                            <input type="hidden" asp-for="BuildingKey" />
+                            <input type="hidden" asp-for="StudyGroup" />
+                            <button type="submit" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="color: var(--brand-start);">
+                                @L["Auth_ResendCode"]
+                            </button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <!-- Step 1: Enter Email/Phone (+ Registration Details in Register Tab) -->
+                    <form method="post" asp-page-handler="SendCode">
+                        <input type="hidden" asp-for="Mode" />
+                        <input type="hidden" asp-for="ReturnUrl" />
+
+                        @if (isRegisterMode)
+                        {
+                            <div class="mb-3">
+                                <label asp-for="FullName" class="form-label small fw-bold text-secondary">
+                                    @L["Auth_FullName"] <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="FullName" class="form-control" maxlength="120"
+                                       placeholder="@L["Auth_PlaceholderFullName"]" required />
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="Contact" class="form-label small fw-bold text-secondary">
+                                @L["Auth_Contact"] <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Contact" id="contactInput" class="form-control" maxlength="120"
+                                   placeholder="@L["Auth_PlaceholderContact"]" required />
+                        </div>
+
+                        @if (isRegisterMode)
+                        {
+                            <div class="mb-3">
+                                <label asp-for="PhoneNumber" class="form-label small fw-bold text-secondary">
+                                    @L["Auth_PhoneNumberOptional"]
+                                </label>
+                                <input asp-for="PhoneNumber" class="form-control" type="tel" maxlength="30"
+                                       placeholder="@L["Auth_PlaceholderPhone"]" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Institute" class="form-label small fw-bold text-secondary">
+                                    @L["Auth_InstituteOptional"]
+                                </label>
+                                <input asp-for="Institute" class="form-control" maxlength="120"
+                                       placeholder="@L["Auth_PlaceholderInstitute"]" />
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-7">
+                                    <label asp-for="BuildingKey" class="form-label small fw-bold text-secondary">
+                                        @L["Auth_Building"] <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="BuildingKey" class="form-select">
+                                        @foreach (var b in ItemCatalog.StudyBuildings)
+                                        {
+                                            <option value="@b">@L[b]</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-sm-5">
+                                    <label asp-for="StudyGroup" class="form-label small fw-bold text-secondary">
+                                        @L["Auth_StudyGroup"] <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="StudyGroup" class="form-control" maxlength="40"
+                                           placeholder="@L["Auth_PlaceholderGroup"]" required />
+                                </div>
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-uni-primary w-100 mt-1" style="padding: 0.72rem 1rem;">
+                            @L["Auth_SendCode"]
+                        </button>
+                    </form>
+
+                    @if (!isRegisterMode)
+                    {
+                        <div class="mt-4 pt-3 border-top text-center small text-secondary">
+                            <span>@L["Auth_DemoHint"]</span>
+                            <button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-bold text-decoration-none"
+                                    style="color: var(--brand-start);"
+                                    onclick="document.getElementById('contactInput').value='student@uni.edu.kz';">
+                                student@uni.edu.kz
+                            </button>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            const btn = document.getElementById('autoFillCodeBtn');
+            const codeEl = document.getElementById('demoCodeValue');
+            const input = document.getElementById('verificationCodeInput');
+            if (btn && codeEl && input) {
+                btn.addEventListener('click', function () {
+                    input.value = codeEl.textContent.trim();
+                    input.focus();
+                });
+            }
+        })();
+    </script>
+}
